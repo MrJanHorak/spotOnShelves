@@ -20,10 +20,7 @@ interface ItemsSectionProps {
   onAddItem: () => void;
   onRemoveItem: (id: string) => void;
   onDuplicateItem: (id: string) => void;
-  onUpdateItem: (
-    id: string,
-    updates: Partial<ShelfDimensions | WallItem>,
-  ) => void;
+  onUpdateItem: (id: string, updates: Partial<ShelfDimensions | WallItem>) => void;
   onSettingsChange: (settings: ProjectSettings) => void;
 }
 
@@ -60,8 +57,8 @@ export function ItemsSection({
             typical default sizes and placement heights.
           </p>
           <p className='text-xs text-blue-700 mt-1'>
-            Confidence: presets are starting points and should be
-            measured/edited to match your actual wall.
+            Confidence: presets are starting points and should be measured/edited
+            to match your actual wall.
           </p>
         </div>
       )}
@@ -70,8 +67,7 @@ export function ItemsSection({
           <div key={item.id} className='border border-gray-200 rounded-lg p-4'>
             <div className='flex items-center justify-between mb-3'>
               <h4 className='font-medium text-gray-900'>
-                {item.type.charAt(0).toUpperCase() + item.type.slice(1)}{' '}
-                {index + 1}
+                {item.type.charAt(0).toUpperCase() + item.type.slice(1)} {index + 1}
               </h4>
               <div className='flex items-center gap-2'>
                 <button
@@ -240,18 +236,14 @@ export function ItemsSection({
                   {item.type === 'mirror' &&
                     ((item as WallItem).shape === 'circle' ||
                       (item as WallItem).shape === 'square') && (
-                      <p className='text-xs text-gray-500 mt-1'>
-                        Locked to match width
-                      </p>
+                      <p className='text-xs text-gray-500 mt-1'>Locked to match width</p>
                     )}
                 </div>
               )}
 
               <div>
                 <label className='block text-sm font-medium text-gray-700 mb-1'>
-                  {item.type === 'shelf'
-                    ? 'Expected Weight (lbs)'
-                    : 'Weight (lbs)'}
+                  {item.type === 'shelf' ? 'Expected Weight (lbs)' : 'Weight (lbs)'}
                 </label>
                 <input
                   type='number'
@@ -265,16 +257,13 @@ export function ItemsSection({
                       item.id,
                       item.type === 'shelf'
                         ? {
-                            expectedWeight:
-                              parseFloat(e.target.value) || undefined,
+                            expectedWeight: parseFloat(e.target.value) || undefined,
                           }
                         : { weight: parseFloat(e.target.value) || undefined },
                     )
                   }
                   className='w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent'
-                  placeholder={
-                    item.type === 'shelf' ? 'Expected weight' : 'Actual weight'
-                  }
+                  placeholder={item.type === 'shelf' ? 'Expected weight' : 'Actual weight'}
                   min='0'
                   step='1'
                 />
@@ -317,6 +306,12 @@ export function ItemsSection({
                           <option value='picture-rail'>
                             Picture Rail (no drilling)
                           </option>
+                          <option value='adhesive-strip'>
+                            Adhesive Strips (no holes)
+                          </option>
+                          <option value='monkey-hook'>
+                            Self-Piercing Hook (no pre-drill)
+                          </option>
                         </>
                       )}
                     </select>
@@ -355,9 +350,7 @@ export function ItemsSection({
                         (item as WallItem).shape === 'square') && (
                         <p className='text-xs text-blue-600 mt-1'>
                           💡 Dimensions are automatically synced for{' '}
-                          {(item as WallItem).shape === 'circle'
-                            ? 'circles'
-                            : 'squares'}
+                          {(item as WallItem).shape === 'circle' ? 'circles' : 'squares'}
                         </p>
                       )}
                     </div>
@@ -444,8 +437,7 @@ export function ItemsSection({
               {settings.galleryLayout === 'grid' && '📊 Grid Layout'}
               {settings.galleryLayout === 'salon' && '🎨 Salon Style'}
               {settings.galleryLayout === 'linear' && '➡️ Linear Layout'}
-              {(!settings.galleryLayout ||
-                settings.galleryLayout === 'custom') &&
+              {(!settings.galleryLayout || settings.galleryLayout === 'custom') &&
                 '✏️ Custom Layout'}
             </p>
             <p className='text-xs text-gray-700'>
@@ -455,22 +447,19 @@ export function ItemsSection({
                 'Largest piece at eye level center, others clustered organically around it. Classic museum/gallery style for varied sizes.'}
               {settings.galleryLayout === 'linear' &&
                 'All items in a single horizontal row at eye level. Great for hallways or above furniture.'}
-              {(!settings.galleryLayout ||
-                settings.galleryLayout === 'custom') &&
+              {(!settings.galleryLayout || settings.galleryLayout === 'custom') &&
                 'Manually position each item using the Position Controls below. Use eye level as a reference guide.'}
             </p>
           </div>
 
           <div className='mt-3'>
             <label className='block text-sm font-medium text-gray-700 mb-1'>
-              Eye Level Height ({settings.unit === 'inches' ? 'in' : 'cm'}) -
-              Center of artwork
+              Eye Level Height ({settings.unit === 'inches' ? 'in' : 'cm'}) - Center of
+              artwork
             </label>
             <input
               type='number'
-              value={
-                settings.eyeLevelHeight ?? (settings.unit === 'cm' ? 144.8 : 57)
-              }
+              value={settings.eyeLevelHeight ?? (settings.unit === 'cm' ? 144.8 : 57)}
               onChange={(e) =>
                 onSettingsChange({
                   ...settings,
@@ -480,11 +469,7 @@ export function ItemsSection({
                 })
               }
               className='w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent'
-              placeholder={
-                settings.unit === 'cm'
-                  ? 'Standard is 145 cm'
-                  : 'Standard is 57"'
-              }
+              placeholder={settings.unit === 'cm' ? 'Standard is 145 cm' : 'Standard is 57"'}
               title='Set the eye level height (center of artwork)'
               min={settings.unit === 'cm' ? '100' : '40'}
               max={settings.unit === 'cm' ? '183' : '72'}

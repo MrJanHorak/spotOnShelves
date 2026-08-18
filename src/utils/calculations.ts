@@ -1363,6 +1363,99 @@ export function generateHardwareRecommendation(
     };
   }
 
+  // Adhesive strips: no holes, no anchors, but capacity is much lower than
+  // any wall-anchored method and depends on the item being removable/light.
+  if (item.hangingMethod === 'adhesive-strip') {
+    let stripSize: string;
+    if (weight <= 5) {
+      stripSize = 'Medium adhesive strips (2)';
+      maxWeightCapacity = 5;
+    } else if (weight <= 10) {
+      stripSize = 'Large adhesive strips (2)';
+      maxWeightCapacity = 10;
+    } else {
+      stripSize = 'Extra-large adhesive strips (4, evenly spaced)';
+      maxWeightCapacity = 16;
+    }
+
+    hardware = stripSize;
+    anchorType = 'None — no wall penetration, removes without damage';
+    screwSize = 'N/A (no drilling)';
+    quantity = weight <= 5 ? 2 : 4;
+
+    notes.push('No holes — strips remove cleanly from most paint finishes');
+    notes.push(
+      `Rated to roughly ${maxWeightCapacity} lbs combined; do not exceed the strip package rating`,
+    );
+    notes.push('Press firmly for 30 seconds and wait 1 hour before hanging the item');
+    notes.push('Clean and dry the wall surface before applying strips');
+    if (weight > 16) {
+      notes.push(
+        '⚠️ This item is too heavy for adhesive strips — use a wall-anchored hanging method instead',
+      );
+    }
+
+    return {
+      itemId: item.id,
+      itemType: item.type,
+      weight,
+      isEstimatedWeight,
+      hardware,
+      anchorType,
+      screwSize,
+      quantity,
+      notes,
+      maxWeightCapacity,
+    };
+  }
+
+  // Self-piercing "monkey hook" style hangers: the hook itself punches through
+  // drywall/plaster, so no pre-drilling or separate anchor is needed — but
+  // they don't work on masonry, so that's flagged rather than silently ignored.
+  if (item.hangingMethod === 'monkey-hook') {
+    const worksOnThisWall = wallMaterial === 'drywall' || wallMaterial === 'plaster';
+    let hookSize: 'Small' | 'Medium' | 'Large';
+    if (weight <= 15) {
+      hookSize = 'Small';
+      maxWeightCapacity = 15;
+    } else if (weight <= 35) {
+      hookSize = 'Medium';
+      maxWeightCapacity = 35;
+    } else {
+      hookSize = 'Large';
+      maxWeightCapacity = 50;
+    }
+
+    hardware = `${hookSize} self-piercing hook`;
+    anchorType = 'None — the hook pierces the wall directly, no separate anchor';
+    screwSize = 'N/A (no pre-drilling)';
+    quantity = 1;
+
+    notes.push('Push straight in by hand or lightly tap in with a mallet — no drill needed');
+    notes.push(
+      `${hookSize}-duty hook recommended for this weight (rated to ~${maxWeightCapacity} lbs)`,
+    );
+
+    if (!worksOnThisWall) {
+      notes.push(
+        `⚠️ Self-piercing hooks are made for hollow drywall/plaster — they will not penetrate ${wallMaterial}. Use a drilled masonry anchor instead.`,
+      );
+    }
+
+    return {
+      itemId: item.id,
+      itemType: item.type,
+      weight,
+      isEstimatedWeight,
+      hardware,
+      anchorType,
+      screwSize,
+      quantity,
+      notes,
+      maxWeightCapacity,
+    };
+  }
+
   // Determine hardware based on weight
   if (weight <= 5) {
     hardware = 'Picture hanging strips or small nails';
@@ -1528,6 +1621,12 @@ function generateInstallationInstructions(
   const hasPictureRail = items.some(
     (i) => i.type !== 'shelf' && (i as WallItem).hangingMethod === 'picture-rail',
   );
+  const hasAdhesiveStrip = items.some(
+    (i) => i.type !== 'shelf' && (i as WallItem).hangingMethod === 'adhesive-strip',
+  );
+  const hasMonkeyHook = items.some(
+    (i) => i.type !== 'shelf' && (i as WallItem).hangingMethod === 'monkey-hook',
+  );
 
   const instructions: string[] = [];
 
@@ -1579,6 +1678,16 @@ function generateInstallationInstructions(
     if (hasPictureRail) {
       instructions.push(
         '   🪝 Picture rail items: No drilling needed — hook onto the rail and adjust cord/chain length for height',
+      );
+    }
+    if (hasAdhesiveStrip) {
+      instructions.push(
+        '   🩹 Adhesive strip items: Clean the wall, apply strips, and wait 1 hour before hanging — no holes',
+      );
+    }
+    if (hasMonkeyHook) {
+      instructions.push(
+        '   📌 Self-piercing hook items: Push or tap the hook directly into drywall/plaster — no pre-drilling, and not for masonry walls',
       );
     }
   }

@@ -180,4 +180,55 @@ describe('generateHardwareRecommendation', () => {
     // Wall material should have no bearing on picture-rail hardware
     expect(rec.notes.some((n) => /plaster/i.test(n))).toBe(false);
   });
+
+  test('adhesive-strip: uses low weight tiers and warns above capacity', () => {
+    const lightItem: WallItem = {
+      id: 'poster-3',
+      type: 'poster',
+      width: 12,
+      height: 16,
+      weight: 4,
+      hangingMethod: 'adhesive-strip',
+    };
+    const heavyItem: WallItem = {
+      id: 'poster-4',
+      type: 'poster',
+      width: 20,
+      height: 30,
+      weight: 20,
+      hangingMethod: 'adhesive-strip',
+    };
+
+    const lightRec = generateHardwareRecommendation(lightItem, 'drywall');
+    const heavyRec = generateHardwareRecommendation(heavyItem, 'drywall');
+
+    expect(lightRec.quantity).toBe(2);
+    expect(lightRec.maxWeightCapacity).toBe(5);
+    expect(lightRec.screwSize).toBe('N/A (no drilling)');
+    expect(heavyRec.notes.some((n) => /too heavy for adhesive strips/i.test(n))).toBe(
+      true,
+    );
+  });
+
+  test('monkey-hook: flags incompatibility with masonry walls', () => {
+    const item: WallItem = {
+      id: 'art-2',
+      type: 'artpiece',
+      width: 16,
+      height: 20,
+      weight: 10,
+      hangingMethod: 'monkey-hook',
+    };
+
+    const drywallRec = generateHardwareRecommendation(item, 'drywall');
+    const concreteRec = generateHardwareRecommendation(item, 'concrete');
+
+    expect(drywallRec.notes.some((n) => /will not penetrate/i.test(n))).toBe(
+      false,
+    );
+    expect(concreteRec.notes.some((n) => /will not penetrate/i.test(n))).toBe(
+      true,
+    );
+    expect(concreteRec.quantity).toBe(1);
+  });
 });

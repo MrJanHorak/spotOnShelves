@@ -17,6 +17,15 @@ export function ToolsAndGuidance({ settings, items = [] }: ToolsAndGuidanceProps
   const hasPictureRailItems = items.some(
     (item) => item.type !== 'shelf' && (item as WallItem).hangingMethod === 'picture-rail',
   );
+  const hasAdhesiveStripItems = items.some(
+    (item) => item.type !== 'shelf' && (item as WallItem).hangingMethod === 'adhesive-strip',
+  );
+  const hasMonkeyHookItems = items.some(
+    (item) => item.type !== 'shelf' && (item as WallItem).hangingMethod === 'monkey-hook',
+  );
+  const monkeyHookOnMasonry =
+    hasMonkeyHookItems &&
+    (settings.wallMaterial === 'concrete' || settings.wallMaterial === 'brick');
   const getToolsForWallMaterial = (material: string) => {
     const baseTools = ['Tape measure', 'Level', 'Pencil', 'Drill'];
     
@@ -128,27 +137,71 @@ export function ToolsAndGuidance({ settings, items = [] }: ToolsAndGuidanceProps
         </div>
       </div>
 
-      {/* Picture Rail Guidance */}
-      {hasPictureRailItems && (
+      {/* No-Drill / Low-Drill Hanging Methods Guidance */}
+      {(hasPictureRailItems || hasAdhesiveStripItems || hasMonkeyHookItems) && (
         <div className="bg-white rounded-xl shadow-lg p-6">
           <h2 className="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2">
             <Info className="h-6 w-6 text-blue-600" />
-            Picture Rail Hanging
+            No-Drill &amp; Low-Drill Hanging Methods
           </h2>
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 space-y-2">
-            <p className="text-blue-900 text-sm">
-              One or more items in this plan are set to hang from a picture rail
-              instead of the wall. No drilling, anchors, or wall material
-              guidance applies to these — the rail (not the wall) bears the
-              weight.
-            </p>
-            <ul className="text-blue-800 text-sm space-y-1 list-disc list-inside">
-              <li>Hook the rail hook over the picture rail moulding, not the wall</li>
-              <li>Adjust the cord or chain length to set the item's final height</li>
-              <li>Use two hooks on wider or heavier items to keep them level</li>
-              <li>Common — and often required — in older buildings and rentals where wall drilling isn't allowed</li>
-              <li>Check the hook's rated capacity against the item's weight before hanging</li>
-            </ul>
+          <div className="space-y-4">
+            {hasPictureRailItems && (
+              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 space-y-2">
+                <h3 className="font-semibold text-blue-900">Picture Rail</h3>
+                <p className="text-blue-900 text-sm">
+                  One or more items hang from a picture rail instead of the
+                  wall. No drilling, anchors, or wall material guidance
+                  applies — the rail (not the wall) bears the weight.
+                </p>
+                <ul className="text-blue-800 text-sm space-y-1 list-disc list-inside">
+                  <li>Hook the rail hook over the picture rail moulding, not the wall</li>
+                  <li>Adjust the cord or chain length to set the item's final height</li>
+                  <li>Use two hooks on wider or heavier items to keep them level</li>
+                  <li>Common — and often required — in older buildings and rentals where wall drilling isn't allowed</li>
+                  <li>Check the hook's rated capacity against the item's weight before hanging</li>
+                </ul>
+              </div>
+            )}
+
+            {hasAdhesiveStripItems && (
+              <div className="bg-green-50 border border-green-200 rounded-lg p-4 space-y-2">
+                <h3 className="font-semibold text-green-900">Adhesive Strips</h3>
+                <p className="text-green-900 text-sm">
+                  One or more items use adhesive strips. These have the
+                  lowest weight capacity of any method here — good for light,
+                  removable pieces, not for anything you'd trust to a nail.
+                </p>
+                <ul className="text-green-800 text-sm space-y-1 list-disc list-inside">
+                  <li>Clean and dry the wall surface first for a proper bond</li>
+                  <li>Press firmly for 30 seconds, then wait about an hour before hanging</li>
+                  <li>Stick to roughly 16 lbs or less combined — go heavier and switch methods</li>
+                  <li>Removes cleanly from most painted walls without patching</li>
+                </ul>
+              </div>
+            )}
+
+            {hasMonkeyHookItems && (
+              <div className="bg-purple-50 border border-purple-200 rounded-lg p-4 space-y-2">
+                <h3 className="font-semibold text-purple-900">Self-Piercing Hooks</h3>
+                <p className="text-purple-900 text-sm">
+                  One or more items use a self-piercing hook. The hook itself
+                  punches through the wall surface, so there's no
+                  pre-drilling and no separate anchor.
+                </p>
+                <ul className="text-purple-800 text-sm space-y-1 list-disc list-inside">
+                  <li>Push straight in by hand, or tap gently with a mallet if needed</li>
+                  <li>Rated capacity depends on hook size — small (~15 lbs) up to large (~50 lbs)</li>
+                  <li>Made for hollow drywall or plaster — will not penetrate concrete or brick</li>
+                </ul>
+                {monkeyHookOnMasonry && (
+                  <p className="text-purple-900 text-sm font-medium">
+                    ⚠️ Your wall material is set to {settings.wallMaterial} —
+                    self-piercing hooks won't work here. Switch to a drilled
+                    masonry anchor for these items instead.
+                  </p>
+                )}
+              </div>
+            )}
           </div>
         </div>
       )}

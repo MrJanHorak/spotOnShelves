@@ -15,7 +15,9 @@ export type HangingMethod =
   | 'french-cleat'
   | 'd-ring'
   | 'bracket'
-  | 'picture-rail';
+  | 'picture-rail'
+  | 'adhesive-strip'
+  | 'monkey-hook';
 
 export type GalleryLayout = 'grid' | 'salon' | 'linear' | 'custom';
 
