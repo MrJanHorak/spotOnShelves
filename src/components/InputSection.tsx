@@ -70,7 +70,6 @@ export function InputSection({
     }
   }, [settings.backgroundImage, settings.useBackgroundPhoto]);
 
-
   const addShelf = () => {
     const newShelf: ShelfDimensions = {
       id: `shelf-${Date.now()}`,
@@ -126,14 +125,18 @@ export function InputSection({
   const clamp = (value: number, min: number, max: number): number =>
     Math.min(Math.max(value, min), max);
 
-  const getObstructionDefaults = (type: ObstructionType): Partial<Obstruction> => {
+  const getObstructionDefaults = (
+    type: ObstructionType,
+  ): Partial<Obstruction> => {
     const standard = settings.obstructionStandard ?? 'us';
     const preset = obstructionPresets[standard][type];
 
     const width = convertInchesToCurrentUnit(preset.widthIn);
     const height = convertInchesToCurrentUnit(preset.heightIn);
     const preferredLeft = convertInchesToCurrentUnit(preset.distanceFromLeftIn);
-    const preferredFloor = convertInchesToCurrentUnit(preset.distanceFromFloorIn);
+    const preferredFloor = convertInchesToCurrentUnit(
+      preset.distanceFromFloorIn,
+    );
 
     const maxLeft = Math.max(0, wall.width - width);
     const maxFloor = Math.max(0, wall.height - height);
@@ -294,10 +297,10 @@ export function InputSection({
             <p className='mt-1 text-xs text-gray-600'>
               Units auto-follow this standard until you manually change Units.
             </p>
-            <p className='mt-1 text-xs text-blue-700'>
+            {/* <p className='mt-1 text-xs text-blue-700'>
               Confidence: this standard is initially inferred from browser
               locale and can be overridden anytime.
-            </p>
+            </p> */}
           </div>
           <div className='md:col-span-2 lg:col-span-5 rounded-lg border border-gray-200 bg-gray-50 p-3'>
             <label className='inline-flex items-start gap-3 text-sm text-gray-800 cursor-pointer'>
@@ -316,7 +319,8 @@ export function InputSection({
                 <strong>This wall is clear of power/plumbing zones</strong>
                 <span className='block text-xs text-gray-600 mt-1'>
                   Use this only after you verify there are no outlets, switches,
-                  or plumbing risks on this wall. Safety reminders will be hidden.
+                  or plumbing risks on this wall. Safety reminders will be
+                  hidden.
                 </span>
               </span>
             </label>
@@ -580,7 +584,9 @@ export function InputSection({
                   {settings.unit === 'inches' ? 'in' : 'cm'})
                 </label>
                 <select
-                  value={settings.studSpacing ?? (settings.unit === 'cm' ? 40.6 : 16)}
+                  value={
+                    settings.studSpacing ?? (settings.unit === 'cm' ? 40.6 : 16)
+                  }
                   onChange={(e) =>
                     onSettingsChange({
                       ...settings,
@@ -624,7 +630,9 @@ export function InputSection({
                   className='w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent'
                   min='0'
                   step='0.5'
-                  placeholder={settings.unit === 'cm' ? 'e.g., 40.6' : 'e.g., 16'}
+                  placeholder={
+                    settings.unit === 'cm' ? 'e.g., 40.6' : 'e.g., 16'
+                  }
                 />
               </div>
               <div>

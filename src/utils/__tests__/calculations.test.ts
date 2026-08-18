@@ -1,6 +1,11 @@
-import { calculateLoadCapacity, calculateMaterials, calculateWallItemPlacement } from '../calculations';
+import {
+  calculateLoadCapacity,
+  calculateMaterials,
+  calculateWallItemPlacement,
+  generateHardwareRecommendation,
+} from '../calculations';
 import { describe, test, expect } from 'vitest';
-import type { MaterialCalcOptions } from '../../types';
+import type { MaterialCalcOptions, WallItem } from '../../types';
 
 describe('calculateMaterials', () => {
   test('calculates basic counts for floating shelves on drywall', () => {
@@ -105,5 +110,74 @@ describe('calculateWallItemPlacement', () => {
 
     const recommendation = result.hardwareRecommendations?.[0];
     expect(recommendation?.isEstimatedWeight).toBe(true);
+  });
+
+  test('picture-rail items skip wall anchors regardless of wall material', () => {
+    const result = calculateWallItemPlacement(
+      { width: 120, height: 96 },
+      [
+        {
+          id: 'art-1',
+          type: 'artpiece',
+          width: 20,
+          height: 24,
+          weight: 10,
+          hangingMethod: 'picture-rail',
+        },
+      ],
+      [],
+      'center',
+      'custom',
+      57,
+      true,
+      6,
+      undefined,
+      undefined,
+      false,
+      'concrete',
+    );
+
+    const recommendation = result.hardwareRecommendations?.[0];
+    expect(recommendation?.anchorType).toMatch(/no wall anchor/i);
+    expect(recommendation?.screwSize).toBe('N/A (no drilling)');
+    expect(result.instructions.join(' ')).toMatch(/picture rail/i);
+  });
+});
+
+describe('generateHardwareRecommendation', () => {
+  test('picture-rail: recommends a single hook and no anchor for light items', () => {
+    const item: WallItem = {
+      id: 'poster-2',
+      type: 'poster',
+      width: 18,
+      height: 24,
+      weight: 8,
+      hangingMethod: 'picture-rail',
+    };
+
+    const rec = generateHardwareRecommendation(item, 'drywall');
+
+    expect(rec.quantity).toBe(1);
+    expect(rec.maxWeightCapacity).toBe(15);
+    expect(rec.anchorType).toMatch(/no wall anchor/i);
+    expect(rec.notes.some((n) => /no drilling/i.test(n))).toBe(true);
+  });
+
+  test('picture-rail: recommends two hooks for heavier items', () => {
+    const item: WallItem = {
+      id: 'mirror-2',
+      type: 'mirror',
+      width: 24,
+      height: 36,
+      weight: 28,
+      hangingMethod: 'picture-rail',
+    };
+
+    const rec = generateHardwareRecommendation(item, 'plaster');
+
+    expect(rec.quantity).toBe(2);
+    expect(rec.maxWeightCapacity).toBe(33);
+    // Wall material should have no bearing on picture-rail hardware
+    expect(rec.notes.some((n) => /plaster/i.test(n))).toBe(false);
   });
 });

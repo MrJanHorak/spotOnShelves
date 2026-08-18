@@ -1056,7 +1056,7 @@ function App() {
                     )}
 
                   {activeTab === 'guidance' && (
-                    <ToolsAndGuidance settings={settings} />
+                    <ToolsAndGuidance settings={settings} items={shelves} />
                   )}
                 </div>
               </div>

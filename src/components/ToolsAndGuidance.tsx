@@ -1,12 +1,22 @@
 import React from 'react';
-import { Wrench, Shield, AlertTriangle } from 'lucide-react';
-import { MountingType, ProjectSettings, WallMaterial } from '../types';
+import { Wrench, Shield, AlertTriangle, Info } from 'lucide-react';
+import {
+  MountingType,
+  ProjectSettings,
+  ShelfDimensions,
+  WallItem,
+  WallMaterial,
+} from '../types';
 
 interface ToolsAndGuidanceProps {
   settings: ProjectSettings;
+  items?: (ShelfDimensions | WallItem)[];
 }
 
-export function ToolsAndGuidance({ settings }: ToolsAndGuidanceProps) {
+export function ToolsAndGuidance({ settings, items = [] }: ToolsAndGuidanceProps) {
+  const hasPictureRailItems = items.some(
+    (item) => item.type !== 'shelf' && (item as WallItem).hangingMethod === 'picture-rail',
+  );
   const getToolsForWallMaterial = (material: string) => {
     const baseTools = ['Tape measure', 'Level', 'Pencil', 'Drill'];
     
@@ -117,6 +127,31 @@ export function ToolsAndGuidance({ settings }: ToolsAndGuidanceProps) {
           </div>
         </div>
       </div>
+
+      {/* Picture Rail Guidance */}
+      {hasPictureRailItems && (
+        <div className="bg-white rounded-xl shadow-lg p-6">
+          <h2 className="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+            <Info className="h-6 w-6 text-blue-600" />
+            Picture Rail Hanging
+          </h2>
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 space-y-2">
+            <p className="text-blue-900 text-sm">
+              One or more items in this plan are set to hang from a picture rail
+              instead of the wall. No drilling, anchors, or wall material
+              guidance applies to these — the rail (not the wall) bears the
+              weight.
+            </p>
+            <ul className="text-blue-800 text-sm space-y-1 list-disc list-inside">
+              <li>Hook the rail hook over the picture rail moulding, not the wall</li>
+              <li>Adjust the cord or chain length to set the item's final height</li>
+              <li>Use two hooks on wider or heavier items to keep them level</li>
+              <li>Common — and often required — in older buildings and rentals where wall drilling isn't allowed</li>
+              <li>Check the hook's rated capacity against the item's weight before hanging</li>
+            </ul>
+          </div>
+        </div>
+      )}
 
       {/* Safety Tips */}
       <div className="bg-white rounded-xl shadow-lg p-6">

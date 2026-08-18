@@ -1310,6 +1310,59 @@ export function generateHardwareRecommendation(
   let quantity = 2;
   let maxWeightCapacity = 0;
 
+  // Picture rail hanging doesn't touch the wall at all, so wall material,
+  // anchors, and drilling hardware don't apply. Handle it separately and
+  // return early rather than falling through the weight/wall-material logic.
+  if (item.hangingMethod === 'picture-rail') {
+    let hookRating: 'Light' | 'Medium' | 'Heavy';
+    if (weight <= 15) {
+      hookRating = 'Light';
+      maxWeightCapacity = 15;
+      hardware = 'Picture rail hook with cord or chain';
+    } else if (weight <= 33) {
+      hookRating = 'Medium';
+      maxWeightCapacity = 33;
+      hardware = 'Heavy-duty picture rail hook with braided cord';
+    } else {
+      hookRating = 'Heavy';
+      maxWeightCapacity = 44;
+      hardware = 'Heavy-duty picture rail hook rated for the item weight';
+    }
+    anchorType = 'None — hooks over the picture rail, no wall anchor needed';
+    screwSize = 'N/A (no drilling)';
+    quantity = weight > 20 ? 2 : 1;
+
+    notes.push('No drilling required — hangs from the existing picture rail');
+    notes.push(
+      `${hookRating}-duty rail hook recommended for this weight (rated to ~${maxWeightCapacity} lbs)`,
+    );
+    notes.push(
+      'Height is set by cord/chain length below the rail, not by wall material',
+    );
+    notes.push(
+      'Common in older homes and rentals where drilling is restricted or not allowed',
+    );
+    if (weight > 20) {
+      notes.push('Use two rail hooks to distribute weight and keep it level');
+    }
+    if (item.type === 'mirror') {
+      notes.push('Mirrors: verify the rail hook and cord are rated for glass weight');
+    }
+
+    return {
+      itemId: item.id,
+      itemType: item.type,
+      weight,
+      isEstimatedWeight,
+      hardware,
+      anchorType,
+      screwSize,
+      quantity,
+      notes,
+      maxWeightCapacity,
+    };
+  }
+
   // Determine hardware based on weight
   if (weight <= 5) {
     hardware = 'Picture hanging strips or small nails';
@@ -1472,6 +1525,9 @@ function generateInstallationInstructions(
   const hasTV = items.some((i) => i.type === 'tv');
   const hasArtpiece = items.some((i) => i.type === 'artpiece');
   const hasWallItems = items.some((i) => i.type !== 'shelf');
+  const hasPictureRail = items.some(
+    (i) => i.type !== 'shelf' && (i as WallItem).hangingMethod === 'picture-rail',
+  );
 
   const instructions: string[] = [];
 
@@ -1518,6 +1574,11 @@ function generateInstallationInstructions(
     if (hasMirror) {
       instructions.push(
         '   💧 Mirrors: Avoid moisture-prone areas; ensure secure mounting',
+      );
+    }
+    if (hasPictureRail) {
+      instructions.push(
+        '   🪝 Picture rail items: No drilling needed — hook onto the rail and adjust cord/chain length for height',
       );
     }
   }

@@ -14,7 +14,8 @@ export type HangingMethod =
   | 'keyhole'
   | 'french-cleat'
   | 'd-ring'
-  | 'bracket';
+  | 'bracket'
+  | 'picture-rail';
 
 export type GalleryLayout = 'grid' | 'salon' | 'linear' | 'custom';
 
