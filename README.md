@@ -1,19 +1,19 @@
 # Spot On Shelves
 
-A comprehensive web application for planning and installing wall shelves with precision. This tool helps users calculate optimal shelf placements, avoid obstructions, and provides detailed installation guidance for various wall types and mounting systems.
+A comprehensive web application for planning and installing wall shelves, pictures, posters and well almost anything you might want to mount on a wall with precision. This tool helps users calculate optimal placements, avoid obstructions, and provides detailed installation guidance for various wall types and mounting systems. The main goal is/was to have a way to visualise what a wall would look like with the pictures, art, TVs etc before you ever but a dent or hole in said wall. Let's just say a tool from an experienced life of hanging things to spare you the experiences of frustration. 
 
-## 🎯 Features
+## 🎯 Features hopefully achieved.
 
 ### 📏 Precise Measurement Calculations
-- Calculate exact shelf positions based on wall dimensions
+- Calculate exact positions based on wall dimensions
 - Support for both inches and centimeters
-- Automatic spacing optimization between multiple shelves
+- Automatic spacing optimization between items
 - Collision detection with wall obstructions
 - US/EU/UK/AU-NZ/JP obstruction presets for typical sizes and placement heights
 
 ### 🏗️ Visual Planning
 - Interactive wall schematic with proportional scaling
-- Real-time visualization of shelves and obstructions
+- Real-time visualization of items and obstructions
 - Color-coded legend for different obstruction types
 - Grid overlay for easy reference
 - Estimated stud-position overlay with configurable spacing and first-stud offset
@@ -26,14 +26,14 @@ A comprehensive web application for planning and installing wall shelves with pr
 - Stud finding guidance
 - Weight badges that distinguish user-entered vs estimated item weights
 
-### 🎨 Smart Alignment Options
+### 🎨 Alignment Options (If you want to treat your shelves like a word doc)
 - **Left Aligned**: Shelves aligned to the left side of the wall
 - **Center Aligned**: Shelves centered on the wall
 - **Right Aligned**: Shelves aligned to the right side of the wall
 
 ### 🧱 Multi-Wall Material Support
-- **Drywall**: Standard residential construction
-- **Plaster**: Older homes and commercial buildings
+- **Drywall**: US Standard residential construction
+- **Plaster**: Older US homes or international and commercial buildings
 - **Concrete**: Basements and modern construction
 - **Brick**: Masonry walls and exteriors
 
@@ -47,7 +47,7 @@ A comprehensive web application for planning and installing wall shelves with pr
 - **Wire, Sawtooth, Keyhole, D-Ring, Bracket**: Standard wall-anchored methods, hardware sized by weight and wall material
 - **French Cleat**: Two-part interlocking mount for heavier or larger pieces
 - **Picture Rail**: Hooks onto existing picture rail moulding — no drilling, common in older homes and rentals
-- **Adhesive Strips**: No holes, lowest weight capacity, removes cleanly
+- **Adhesive Strips**: No holes, lowest weight capacity, (often) removes cleanly
 - **Self-Piercing Hook**: Hand-pushed hook pierces drywall/plaster directly, no pre-drilling; the app flags when it's set against a masonry wall since it won't work there
 - **Gallery Track**: One-time stud-mounted track, then items clip on/reposition with no new holes per item
 
