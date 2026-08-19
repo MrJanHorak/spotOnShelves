@@ -24,7 +24,7 @@ Each item can now be selected from 6 different types, with type-specific fields:
 **For Wall Items:**
 
 - Width, Height, Weight
-- Hanging method (wire, sawtooth, keyhole, French cleat, D-ring, bracket)
+- Hanging method (wire, sawtooth, keyhole, French cleat, D-ring, bracket, picture rail, adhesive strips, self-piercing hook, gallery track)
 - Frame options (for pictures)
 
 ### 2. **Gallery Layout Patterns**
@@ -201,6 +201,10 @@ Detailed installation instructions including:
 - **French Cleat**: Interlocking wooden strips
 - **D-Ring**: Metal rings on back corners
 - **Bracket**: Direct bracket mounting
+- **Picture Rail**: Hooks onto existing picture rail moulding — no drilling
+- **Adhesive Strips**: No holes, lowest weight capacity, removable
+- **Self-Piercing Hook**: Hand-pushed hook, no pre-drilling; drywall/plaster only, not masonry
+- **Gallery Track**: One-time stud-mounted track, then items clip on/reposition freely
 
 ### Gallery Layouts Explained
 

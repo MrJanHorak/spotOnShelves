@@ -426,7 +426,21 @@ export function calculateLoadCapacity(
   // Base capacity per bracket based on mounting type and wall material
   let capacityPerBracket = 50; // default in pounds
 
-  if (useStuds) {
+  if (mountingType === 'ceiling-suspended') {
+    // Ceiling suspension depends on the ceiling structure and cable/rod
+    // hardware, not on the wall material or the "use studs" toggle — those
+    // don't apply here, so this branch is checked first and skips both.
+    capacityPerBracket = 75;
+    notes.push(
+      'Ceiling-suspended: rated per suspension point when anchored into ceiling joists',
+    );
+    notes.push(
+      'Wall material and wall-stud settings do not apply — the ceiling structure bears the load',
+    );
+    notes.push(
+      'Locate ceiling joists (typically 16"/24" on-center, same as wall studs) before drilling',
+    );
+  } else if (useStuds) {
     // Mounting into studs provides significantly higher capacity
     switch (mountingType) {
       case 'floating':
@@ -498,6 +512,13 @@ export function calculateMaterials(
 ): MaterialEstimate & { perShelf?: PerShelfMaterial[] } {
   // Determine brackets needed per shelf based on width and mounting style
   const bracketsForWidth = (width: number) => {
+    if (mountingType === 'ceiling-suspended') {
+      // Suspension points (cable/rod pairs), same spacing logic as floating
+      if (width <= 36) return 2;
+      if (width <= 72) return 3;
+      return Math.max(3, Math.ceil(width / 36));
+    }
+
     if (mountingType === 'floating') {
       if (width <= 36) return 2;
       if (width <= 72) return 3;
@@ -524,7 +545,10 @@ export function calculateMaterials(
   shelves.forEach((s, i) => {
     const b = bracketsForWidth(s.width);
     const sc = b * screwsPerBracket;
-    const an = options.useStuds ? 0 : b * anchorsPerBracket;
+    const an =
+      options.useStuds || mountingType === 'ceiling-suspended'
+        ? 0
+        : b * anchorsPerBracket;
     const id = (s as ShelfPlacement).id || `shelf-${i + 1}`;
 
     // Calculate bracket spacing for this specific shelf
@@ -565,6 +589,9 @@ export function calculateMaterials(
   });
 
   const anchorType = (() => {
+    if (mountingType === 'ceiling-suspended') {
+      return 'Ceiling eye bolts, hanger plates, or joist-rated cable/rod kits — no wall anchors needed';
+    }
     switch (wallMaterial) {
       case 'drywall':
         return 'Drywall anchors (toggle or heavy-duty) or mount into studs';
@@ -1456,6 +1483,53 @@ export function generateHardwareRecommendation(
     };
   }
 
+  // Gallery/office track systems (e.g. STAS-style rail): a track is
+  // surface-mounted once into studs, and items then clip on and slide freely
+  // via cable/rod hooks with no further wall penetration per item.
+  if (item.hangingMethod === 'gallery-track') {
+    let hookCapacity: number;
+    if (weight <= 20) {
+      hookCapacity = 20;
+      hardware = 'Standard J-hook with steel cable';
+    } else if (weight <= 44) {
+      hookCapacity = 44;
+      hardware = 'Heavy-duty S-hook with steel cable';
+    } else {
+      hookCapacity = 66;
+      hardware = 'Twin-cable heavy-duty hook set';
+    }
+
+    maxWeightCapacity = hookCapacity;
+    anchorType =
+      'None per item — clips onto the wall track (track itself is mounted once into studs)';
+    screwSize = 'N/A (no per-item drilling)';
+    quantity = weight > 30 ? 2 : 1;
+
+    notes.push(
+      'Reposition freely along the track without new holes once the track is installed',
+    );
+    notes.push(
+      `Rail hook rated to ~${hookCapacity} lbs; use twin cables for anything heavier`,
+    );
+    notes.push(
+      'One-time setup: the track itself must be screwed into wall studs — plan its position before installing',
+    );
+    notes.push('Adjust cable/rod length to set the final hanging height');
+
+    return {
+      itemId: item.id,
+      itemType: item.type,
+      weight,
+      isEstimatedWeight,
+      hardware,
+      anchorType,
+      screwSize,
+      quantity,
+      notes,
+      maxWeightCapacity,
+    };
+  }
+
   // Determine hardware based on weight
   if (weight <= 5) {
     hardware = 'Picture hanging strips or small nails';
@@ -1627,6 +1701,9 @@ function generateInstallationInstructions(
   const hasMonkeyHook = items.some(
     (i) => i.type !== 'shelf' && (i as WallItem).hangingMethod === 'monkey-hook',
   );
+  const hasGalleryTrack = items.some(
+    (i) => i.type !== 'shelf' && (i as WallItem).hangingMethod === 'gallery-track',
+  );
 
   const instructions: string[] = [];
 
@@ -1688,6 +1765,11 @@ function generateInstallationInstructions(
     if (hasMonkeyHook) {
       instructions.push(
         '   📌 Self-piercing hook items: Push or tap the hook directly into drywall/plaster — no pre-drilling, and not for masonry walls',
+      );
+    }
+    if (hasGalleryTrack) {
+      instructions.push(
+        '   🎨 Gallery track items: Install the track into studs once, then hook items on and slide to position — no further drilling',
       );
     }
   }

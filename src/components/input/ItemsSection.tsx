@@ -312,6 +312,9 @@ export function ItemsSection({
                           <option value='monkey-hook'>
                             Self-Piercing Hook (no pre-drill)
                           </option>
+                          <option value='gallery-track'>
+                            Gallery Track System
+                          </option>
                         </>
                       )}
                     </select>

@@ -23,12 +23,29 @@ export function ToolsAndGuidance({ settings, items = [] }: ToolsAndGuidanceProps
   const hasMonkeyHookItems = items.some(
     (item) => item.type !== 'shelf' && (item as WallItem).hangingMethod === 'monkey-hook',
   );
+  const hasGalleryTrackItems = items.some(
+    (item) => item.type !== 'shelf' && (item as WallItem).hangingMethod === 'gallery-track',
+  );
+  const isCeilingSuspended = settings.mountingType === 'ceiling-suspended';
   const monkeyHookOnMasonry =
     hasMonkeyHookItems &&
     (settings.wallMaterial === 'concrete' || settings.wallMaterial === 'brick');
   const getToolsForWallMaterial = (material: string) => {
     const baseTools = ['Tape measure', 'Level', 'Pencil', 'Drill'];
-    
+
+    if (isCeilingSuspended) {
+      return [
+        'Tape measure',
+        'Level',
+        'Pencil',
+        'Drill',
+        'Ceiling stud finder (for joists)',
+        'Eye bolts or hanger plates',
+        'Steel cable or threaded rod',
+        'Turnbuckles or cable clamps',
+      ];
+    }
+
     switch (material) {
       case 'drywall':
         return [...baseTools, 'Stud finder', 'Drywall anchors', 'Screws (2-3 inches)'];
@@ -65,6 +82,12 @@ export function ToolsAndGuidance({ settings, items = [] }: ToolsAndGuidanceProps
         plaster: 'Use multiple attachment points with appropriate anchors.',
         concrete: 'Pre-drill holes and use concrete anchors rated for the shelf weight.',
         brick: 'Choose solid brick areas for mounting. Avoid mortar joints when possible.'
+      },
+      'ceiling-suspended': {
+        drywall: 'Wall material shown here doesn\'t apply — this mounts to the ceiling. Locate ceiling joists and use eye bolts or hanger plates rated for the shelf weight.',
+        plaster: 'Wall material shown here doesn\'t apply — this mounts to the ceiling. Locate ceiling joists and use eye bolts or hanger plates rated for the shelf weight.',
+        concrete: 'Wall material shown here doesn\'t apply — this mounts to the ceiling. Locate ceiling joists and use eye bolts or hanger plates rated for the shelf weight.',
+        brick: 'Wall material shown here doesn\'t apply — this mounts to the ceiling. Locate ceiling joists and use eye bolts or hanger plates rated for the shelf weight.'
       }
     };
 
@@ -116,8 +139,10 @@ export function ToolsAndGuidance({ settings, items = [] }: ToolsAndGuidanceProps
         <div className="space-y-4">
           <div className="bg-green-50 border border-green-200 rounded-lg p-4">
             <h3 className="font-semibold text-green-900 mb-2">
-              {settings.mountingType.charAt(0).toUpperCase() + settings.mountingType.slice(1).replace('-', ' ')} 
-              {' '}on {settings.wallMaterial.charAt(0).toUpperCase() + settings.wallMaterial.slice(1)}
+              {settings.mountingType.charAt(0).toUpperCase() + settings.mountingType.slice(1).replace('-', ' ')}
+              {!isCeilingSuspended && (
+                <> on {settings.wallMaterial.charAt(0).toUpperCase() + settings.wallMaterial.slice(1)}</>
+              )}
             </h3>
             <p className="text-green-800 text-sm">
               {getMountingAdvice(settings.mountingType, settings.wallMaterial)}
@@ -137,12 +162,16 @@ export function ToolsAndGuidance({ settings, items = [] }: ToolsAndGuidanceProps
         </div>
       </div>
 
-      {/* No-Drill / Low-Drill Hanging Methods Guidance */}
-      {(hasPictureRailItems || hasAdhesiveStripItems || hasMonkeyHookItems) && (
+      {/* No-Drill / Low-Drill / Off-Wall Hanging Methods Guidance */}
+      {(hasPictureRailItems ||
+        hasAdhesiveStripItems ||
+        hasMonkeyHookItems ||
+        hasGalleryTrackItems ||
+        isCeilingSuspended) && (
         <div className="bg-white rounded-xl shadow-lg p-6">
           <h2 className="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2">
             <Info className="h-6 w-6 text-blue-600" />
-            No-Drill &amp; Low-Drill Hanging Methods
+            No-Drill, Low-Drill &amp; Off-Wall Hanging Methods
           </h2>
           <div className="space-y-4">
             {hasPictureRailItems && (
@@ -200,6 +229,41 @@ export function ToolsAndGuidance({ settings, items = [] }: ToolsAndGuidanceProps
                     masonry anchor for these items instead.
                   </p>
                 )}
+              </div>
+            )}
+
+            {hasGalleryTrackItems && (
+              <div className="bg-rose-50 border border-rose-200 rounded-lg p-4 space-y-2">
+                <h3 className="font-semibold text-rose-900">Gallery Track System</h3>
+                <p className="text-rose-900 text-sm">
+                  One or more items hang from a wall track using cable or rod
+                  hooks. The track is a one-time install into studs — after
+                  that, items clip on and slide freely with no new holes.
+                </p>
+                <ul className="text-rose-800 text-sm space-y-1 list-disc list-inside">
+                  <li>Mount the track itself into studs before hanging anything</li>
+                  <li>Reposition items along the track anytime without drilling</li>
+                  <li>Adjust cable or rod length to set each item's height</li>
+                  <li>Popular in galleries, offices, and rentals where walls need to stay damage-free between rehangs</li>
+                </ul>
+              </div>
+            )}
+
+            {isCeilingSuspended && (
+              <div className="bg-cyan-50 border border-cyan-200 rounded-lg p-4 space-y-2">
+                <h3 className="font-semibold text-cyan-900">Ceiling-Suspended Shelving</h3>
+                <p className="text-cyan-900 text-sm">
+                  This project's shelves are set to hang from the ceiling on
+                  cable or rod rather than mount to the wall. Wall material
+                  and wall-stud settings don't apply — the ceiling structure
+                  carries the load instead.
+                </p>
+                <ul className="text-cyan-800 text-sm space-y-1 list-disc list-inside">
+                  <li>Locate ceiling joists (typically 16"/24" on-center, same spacing as wall studs)</li>
+                  <li>Use eye bolts or hanger plates rated for the shelf's expected weight</li>
+                  <li>Turnbuckles let you fine-tune shelf level after hanging</li>
+                  <li>Good for room dividers, floating display shelves, or avoiding wall anchors entirely</li>
+                </ul>
               </div>
             )}
           </div>

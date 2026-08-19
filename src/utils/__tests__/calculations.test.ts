@@ -231,4 +231,61 @@ describe('generateHardwareRecommendation', () => {
     );
     expect(concreteRec.quantity).toBe(1);
   });
+
+  test('gallery-track: scales hook rating with weight and flags one-time track install', () => {
+    const lightItem: WallItem = {
+      id: 'art-3',
+      type: 'artpiece',
+      width: 20,
+      height: 24,
+      weight: 15,
+      hangingMethod: 'gallery-track',
+    };
+    const heavyItem: WallItem = {
+      id: 'mirror-3',
+      type: 'mirror',
+      width: 30,
+      height: 40,
+      weight: 40,
+      hangingMethod: 'gallery-track',
+    };
+
+    const lightRec = generateHardwareRecommendation(lightItem, 'drywall');
+    const heavyRec = generateHardwareRecommendation(heavyItem, 'drywall');
+
+    expect(lightRec.maxWeightCapacity).toBe(20);
+    expect(lightRec.quantity).toBe(1);
+    expect(heavyRec.maxWeightCapacity).toBe(44);
+    expect(heavyRec.quantity).toBe(2);
+    expect(
+      lightRec.notes.some((n) => /track itself must be screwed into wall studs/i.test(n)),
+    ).toBe(true);
+  });
+});
+
+describe('ceiling-suspended mounting', () => {
+  test('calculateLoadCapacity ignores wall material and stud toggle for ceiling-suspended', () => {
+    const onDrywall = calculateLoadCapacity('drywall', 'ceiling-suspended', 2, false);
+    const onConcrete = calculateLoadCapacity('concrete', 'ceiling-suspended', 2, false);
+    const withStudsToggle = calculateLoadCapacity(
+      'drywall',
+      'ceiling-suspended',
+      2,
+      true,
+    );
+
+    expect(onDrywall.maxWeight).toBe(onConcrete.maxWeight);
+    expect(onDrywall.maxWeight).toBe(withStudsToggle.maxWeight);
+    expect(
+      onDrywall.notes.some((n) => /do not apply/i.test(n)),
+    ).toBe(true);
+  });
+
+  test('calculateMaterials skips wall anchors for ceiling-suspended shelves', () => {
+    const shelves = [{ id: 's1', width: 36, depth: 8 }];
+    const result = calculateMaterials(shelves, 'drywall', 'ceiling-suspended');
+
+    expect(result.anchors).toBe(0);
+    expect(result.anchorType).toMatch(/ceiling eye bolts/i);
+  });
 });

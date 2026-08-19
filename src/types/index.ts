@@ -17,7 +17,8 @@ export type HangingMethod =
   | 'bracket'
   | 'picture-rail'
   | 'adhesive-strip'
-  | 'monkey-hook';
+  | 'monkey-hook'
+  | 'gallery-track';
 
 export type GalleryLayout = 'grid' | 'salon' | 'linear' | 'custom';
 
@@ -36,7 +37,7 @@ export type ObstructionType =
 
 export type WallMaterial = 'drywall' | 'plaster' | 'concrete' | 'brick';
 
-export type MountingType = 'floating' | 'bracketed' | 'l-bracket';
+export type MountingType = 'floating' | 'bracketed' | 'l-bracket' | 'ceiling-suspended';
 
 export type Alignment = 'left' | 'center' | 'right';
 export type ObstructionStandard = 'us' | 'eu' | 'uk' | 'au-nz' | 'jp';

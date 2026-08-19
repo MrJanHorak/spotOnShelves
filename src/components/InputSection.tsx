@@ -242,6 +242,9 @@ export function InputSection({
               <option value='floating'>Floating Shelf</option>
               <option value='bracketed'>Bracketed Shelf</option>
               <option value='l-bracket'>L-Bracket</option>
+              <option value='ceiling-suspended'>
+                Ceiling Suspended (cable/rod)
+              </option>
             </select>
           </div>
           <div>
@@ -294,10 +297,10 @@ export function InputSection({
             <p className='mt-1 text-xs text-gray-600'>
               Units auto-follow this standard until you manually change Units.
             </p>
-            {/* <p className='mt-1 text-xs text-blue-700'>
+            <p className='mt-1 text-xs text-blue-700'>
               Confidence: this standard is initially inferred from browser
               locale and can be overridden anytime.
-            </p> */}
+            </p>
           </div>
           <div className='md:col-span-2 lg:col-span-5 rounded-lg border border-gray-200 bg-gray-50 p-3'>
             <label className='inline-flex items-start gap-3 text-sm text-gray-800 cursor-pointer'>

@@ -41,6 +41,17 @@ A comprehensive web application for planning and installing wall shelves with pr
 - **Floating Shelves**: Hidden bracket systems
 - **Bracketed Shelves**: Visible support brackets
 - **L-Bracket**: Traditional angle bracket mounting
+- **Ceiling-Suspended**: Cable or rod hung from ceiling joists — bypasses wall material entirely
+
+### 🪝 Hanging Method Library (for pictures, posters, mirrors, TVs, art)
+- **Wire, Sawtooth, Keyhole, D-Ring, Bracket**: Standard wall-anchored methods, hardware sized by weight and wall material
+- **French Cleat**: Two-part interlocking mount for heavier or larger pieces
+- **Picture Rail**: Hooks onto existing picture rail moulding — no drilling, common in older homes and rentals
+- **Adhesive Strips**: No holes, lowest weight capacity, removes cleanly
+- **Self-Piercing Hook**: Hand-pushed hook pierces drywall/plaster directly, no pre-drilling; the app flags when it's set against a masonry wall since it won't work there
+- **Gallery Track**: One-time stud-mounted track, then items clip on/reposition with no new holes per item
+
+Each hanging method gets its own weight-tiered hardware recommendation and shows up in a dedicated guidance card in the Tools & Guidance tab when used.
 
 ## 🚀 Getting Started
 
@@ -91,6 +102,7 @@ Enter your wall's width and height measurements. These form the canvas for your 
 ### 3. Adding Items
 - Click "Add Item" to create shelves or wall-art entries (picture, poster, mirror, TV, art piece)
 - Enter dimensions and weight (when known) for each item
+- For non-shelf items, choose a **Hanging Method** — including no-drill options like Picture Rail, Adhesive Strips, and Self-Piercing Hook — and the hardware recommendations and guidance update to match
 - The system supports multiple mixed item types with independent positioning
 - Weight guidance is labeled as user-entered vs estimated for clarity
 
@@ -210,11 +222,9 @@ Before a public release, run this quick pass:
 Potential areas for expansion:
 - Multiple wall support for corner installations
 - 3D visualization capabilities
-- Save/load project functionality
-- Printable measurement templates
 - Integration with home improvement retailers
-- Metric/Imperial conversion tools
-- Advanced load calculation features
+- Advanced load calculation features (load-bearing calculations, bracket spacing optimizer)
+- More hanging methods: twist/S-hooks for gallery rail track hardware brands, ceiling-suspended rod/cable presets by manufacturer
 
 ## 🤝 Contributing
 
